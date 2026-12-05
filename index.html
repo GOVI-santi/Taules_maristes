@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les taules de multiplicar ✖️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+  :root {
+    --bg-top: #e0f7ff;
+    --bg-bottom: #fff6e0;
+    --primary: #1a6fb5;
+    --primary-dark: #125287;
+    --accent: #ff7f50;
+    --accent-dark: #e0603a;
+    --card-orange: #ffb84d;
+    --card-orange-shadow: #d98a1c;
+    --correct: #3cb043;
+    --correct-bg: #d8f5d0;
+    --wrong: #e04848;
+    --wrong-bg: #ffd9d9;
+    --shadow: 0 6px 20px rgba(0,0,0,0.09);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito', "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif;
+    background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: #333;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5em;
+    font-weight: 900;
+    margin: 10px 0 6px;
+    color: var(--primary);
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 1.75em;
+    font-weight: 900;
+    margin: 34px 0 14px;
+    padding-top: 24px;
+    border-top: 3px dotted #9bbbd4;
+    color: var(--primary);
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 1.15em;
+    line-height: 1.5;
+    margin: 6px 0 20px;
+    color: #5c6f80;
+    font-weight: 700;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 1.1em;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+    cursor: pointer;
+    background: rgba(255,255,255,0.75);
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 2px solid #cbe2f5;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .back:hover {
+    background: #fff;
+    transform: translateX(-2px);
+  }
+
+  /* ---- MENÚ PRINCIPAL ---- */
+  .mascot {
+    text-align: center;
+    font-size: 4em;
+    margin-top: 6px;
+    animation: bounce 2.2s infinite ease-in-out;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .menu-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 22px 0;
+  }
+
+  .game-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1), 0 4px 14px rgba(0,0,0,0.07);
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .game-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--primary);
+  }
+  .game-card .icon { font-size: 2.8em; }
+  .game-card h3 {
+    margin: 0;
+    font-size: 1.35em;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .game-card p {
+    margin: 0;
+    font-size: 0.98em;
+    color: #666;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* Selector de taules */
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 14px;
+    margin: 18px 0 28px;
+  }
+
+  .table-tile {
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+    border: 3px solid #d9ecfa;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    text-decoration: none;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .table-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: var(--primary);
+  }
+  .table-tile .num {
+    font-size: 2em;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .table-tile .label {
+    font-size: 0.9em;
+    font-weight: 800;
+    color: #5c6f80;
+  }
+  .table-tile .stars {
+    font-size: 0.9em;
+    min-height: 1.2em;
+  }
+  .table-tile.mastered {
+    background: #f0fff0;
+    border-color: #8fd994;
+  }
+
+  /* ---- BOTONS ---- */
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0 10px;
+    flex-wrap: wrap;
+  }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 1.15em;
+    font-weight: 800;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    color: #fff;
+    background: var(--primary);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s, opacity 0.15s;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.05); }
+  button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-check, .check { background: var(--correct); }
+  .btn-reset, .reset { background: var(--primary); }
+  .btn-accent { background: var(--accent); }
+  .btn-secondary { background: #6c879e; }
+
+  /* ---- VISTA DE REPAS D'UNA TAULA ---- */
+  .study-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px 28px;
+    max-width: 560px;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+  }
+  .study-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    margin: 8px 0;
+    border-radius: 14px;
+    background: #f4faff;
+    font-size: 1.45em;
+    font-weight: 900;
+    color: #2c4a63;
+    transition: background 0.2s;
+  }
+  .study-row:nth-child(even) { background: #fff9eb; }
+  .study-ans {
+    display: inline-block;
+    min-width: 58px;
+    text-align: center;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: var(--card-orange);
+    color: #4a2a00;
+    box-shadow: 0 3px 0 var(--card-orange-shadow);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s;
+  }
+  .study-ans.hidden {
+    background: #d8e8f5;
+    color: transparent;
+    box-shadow: 0 3px 0 #aac4db;
+  }
+  .study-ans.hidden::after {
+    content: '?';
+    color: #4a6b88;
+  }
+
+  /* ---- SELECTOR DE TAULES DINS DELS JOCS ---- */
+  .table-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 22px;
+  }
+  .chip {
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid #b5d2e8;
+    background: #fff;
+    color: var(--primary);
+    cursor: pointer;
+    box-shadow: none;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* ---- BARRA DE PROGRÉS I JOC ---- */
+  .game-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 26px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 16px;
+    background: #e6f0f8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3cb043, #7bd856);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    color: #5c6f80;
+    margin-bottom: 14px;
+    font-size: 1.05em;
+  }
+
+  .question-big {
+    font-size: 3.2em;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 14px 0 22px;
+    letter-spacing: 1px;
+  }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 420px;
+    margin: 0 auto 14px;
+  }
+  .choice-btn {
+    font-size: 1.8em;
+    font-weight: 900;
+    padding: 18px 12px;
+    border-radius: 18px;
+    background: #f3f9ff;
+    color: var(--primary);
+    border: 3px solid #b8d6ee;
+    box-shadow: 0 5px 0 #b8d6ee;
+  }
+  .choice-btn:hover:not(:disabled) {
+    background: #e6f3ff;
+    border-color: var(--primary);
+  }
+  .choice-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: #216e26;
+    box-shadow: 0 5px 0 #3cb043;
+  }
+  .choice-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: #9c1f1f;
+    box-shadow: 0 5px 0 #e04848;
+  }
+
+  .feedback {
+    min-height: 1.8em;
+    font-size: 1.25em;
+    font-weight: 900;
+    margin: 12px 0 6px;
+  }
+  .feedback.good { color: #2e8b3a; }
+  .feedback.bad { color: #d0571c; }
+
+  /* ---- JOC 2: ESCRIURE EL RESULTAT ---- */
+  .answer-input {
+    font-family: inherit;
+    font-size: 2.3em;
+    font-weight: 900;
+    width: 150px;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 4px solid #9bbbd4;
+    background: #f3f9ff;
+    color: var(--primary);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .answer-input:focus { border-color: var(--primary); background: #fff; }
+  .answer-input.correct { background: var(--correct-bg); border-color: var(--correct); color: #216e26; }
+  .answer-input.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #9c1f1f; }
+
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 10px;
+    justify-content: center;
+    margin: 18px auto 6px;
+  }
+  .num-key {
+    font-size: 1.4em;
+    font-weight: 900;
+    padding: 12px 0;
+    border-radius: 14px;
+    background: #f0f6fb;
+    color: #2c4a63;
+    border: 2px solid #c6dcef;
+    box-shadow: 0 4px 0 #c6dcef;
+  }
+  .num-key.ok {
+    background: var(--correct);
+    color: #fff;
+    border-color: var(--correct);
+    box-shadow: 0 4px 0 #2d8b33;
+  }
+  .num-key.del {
+    background: #ffe8e8;
+    color: #b83232;
+    border-color: #f3bebe;
+    box-shadow: 0 4px 0 #e4a3a3;
+  }
+
+  /* ---- JOC 3: ARROSSEGA I COMPLETA (estil Sentits) ---- */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 24px;
+    align-items: start;
+  }
+  .side { position: sticky; top: 20px; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+
+  .drag-board {
+    background: #fff;
+    border-radius: 22px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .drag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f7fbff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 1.35em;
+    font-weight: 900;
+    color: #2c4a63;
+  }
+
+  .blank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    min-height: 44px;
+    border: 3px dashed #9bbbd4;
+    border-radius: 12px;
+    background: #f3f9ff;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .blank.hover { background: #fff3c4; border-color: #f0b400; }
+  .blank.filled { border-style: solid; }
+  .blank.correct { background: var(--correct-bg); border-color: var(--correct); }
+  .blank.wrong { background: var(--wrong-bg); border-color: var(--wrong); }
+
+  .bank-title {
+    font-size: 1.2em;
+    font-weight: 800;
+    margin: 0 0 10px;
+    text-align: center;
+    color: var(--primary);
+  }
+  .bank {
+    min-height: 90px;
+    background: rgba(255,255,255,0.75);
+    border: 3px dashed #c9c9c9;
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  .bank.hover { background: #fff3c4; border-color: #f0b400; }
+
+  .card {
+    display: inline-block;
+    padding: 0 16px;
+    height: 38px;
+    line-height: 38px;
+    border-radius: 10px;
+    background: var(--card-orange);
+    color: #4a2a00;
+    font-size: 1.1em;
+    font-weight: 900;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 3px 0 var(--card-orange-shadow);
+    white-space: nowrap;
+  }
+  .card.dragging {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    cursor: grabbing;
+    transform: rotate(-4deg) scale(1.08);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  }
+
+  .result {
+    text-align: center;
+    font-size: 1.45em;
+    min-height: 1.6em;
+    margin: 14px 0 10px;
+    font-weight: 900;
+  }
+  .result.good { color: #2e8b3a; }
+  .result.bad { color: #d0571c; }
+
+  /* ---- JOC 4: COMPLETA LA TAULA ---- */
+  .tablefill-input {
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 900;
+    width: 82px;
+    text-align: center;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 3px solid #9bbbd4;
+    background: #fff;
+    color: var(--primary);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tablefill-input:focus { border-color: var(--primary); }
+  .tablefill-input.correct { background: var(--correct-bg); border-color: var(--correct); color: #216e26; }
+  .tablefill-input.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #9c1f1f; }
+
+  /* ---- RESULTAT FINAL I ESTADÍSTIQUES ---- */
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb84d, #ff7f50);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    box-shadow: 0 8px 20px rgba(255,127,80,0.3);
+  }
+  .score-circle .big { font-size: 2.6em; font-weight: 900; line-height: 1; }
+  .score-circle .small { font-size: 1em; font-weight: 800; }
+
+  .wrong-review {
+    background: #fff7f7;
+    border: 2px solid #f5c2c2;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 16px auto;
+    max-width: 440px;
+    text-align: left;
+  }
+  .wrong-review h4 { margin: 0 0 8px; color: #b83232; }
+  .wrong-review ul { margin: 0; padding-left: 20px; font-weight: 800; color: #444; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    border: 2px solid #e1effa;
+  }
+  .stat-card .t-title { font-size: 1.25em; font-weight: 900; color: var(--primary); }
+  .stat-card .t-val { font-size: 1.05em; font-weight: 800; color: #555; margin-top: 6px; }
+  .stat-bar {
+    height: 10px;
+    background: #e9f1f7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    background: var(--correct);
+    border-radius: 999px;
+  }
+
+  /* ---- CONFETI ---- */
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2000;
+    overflow: hidden;
+  }
+  .confetto {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 44px;
+    padding: 16px;
+    font-size: 0.95em;
+    color: #6a8298;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<div class="container">
+
+<!-- ================= MENÚ PRINCIPAL ================= -->
+<div class="view active" id="menu">
+  <div class="mascot">✖️🧮</div>
+  <h1>Les taules de multiplicar</h1>
+  <p class="subtitle">Tria un joc per practicar o repassa una taula del 1 al 10!</p>
+
+  <div class="menu-games">
+    <div class="game-card" onclick="openGame('tablefill')">
+      <div class="icon">📝</div>
+      <h3>Dificultat 1: Completa la taula</h3>
+      <p>Tria una taula del 1 al 10 i omple-la sencera o només 3 buits aleatoris!</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('quiz')">
+      <div class="icon">🎯</div>
+      <h3>Dificultat 2: Tria la resposta</h3>
+      <p>10 preguntes amb 4 opcions per escollir el resultat correcte.</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('drag')">
+      <div class="icon">🃏</div>
+      <h3>Dificultat 3: Arrossega i completa</h3>
+      <p>Arrossega cada targeta al buit correcte de la taula.</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('type')">
+      <div class="icon">⌨️</div>
+      <h3>Dificultat 4: Escriu el resultat</h3>
+      <p>10 rondes escrivint el número amb el teclat o els botons!</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-secondary" onclick="openStats()">📊 Les meves estadístiques</button>
+  </div>
+
+  <h2>📚 Repassa cada taula</h2>
+  <p class="subtitle">Clica una taula per estudiar-la i amagar les respostes!</p>
+  <div class="tables-grid" id="tables-menu-grid"></div>
+
+  <footer class="footer">
+    Designed by Berta Vinent &amp; Santi Gonzalez · Powered by Antigravity
+  </footer>
+</div>
+
+<!-- ================= REPASSAR UNA TAULA ================= -->
+<div class="view" id="study">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1 id="study-title">Taula del 1</h1>
+  <p class="subtitle">Clica qualsevol resultat taronja per amagar-lo o descobrir-lo!</p>
+
+  <div class="study-card" id="study-list"></div>
+
+  <div class="buttons">
+    <button class="btn-secondary" id="toggle-hide-btn" onclick="toggleHideAll()">🙈 Amagar totes</button>
+    <button class="btn-check" onclick="practiceCurrentStudy('quiz')">🎯 Practicar (Opcions)</button>
+    <button class="btn-accent" onclick="practiceCurrentStudy('tablefill')">📝 Practicar (Taula)</button>
+  </div>
+</div>
+
+<!-- ================= JOC 1: TRIA LA RESPOSTA ================= -->
+<div class="view" id="quiz">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1>🎯 Tria la resposta correcta</h1>
+
+  <div class="table-filter" id="quiz-filter"></div>
+  <p class="subtitle" style="margin-top:-12px; font-size:0.98em;">Pots marcar una o diverses taules a la vegada!</p>
+
+  <div class="game-box" id="quiz-play-area">
+    <div class="progress-wrap"><div class="progress-fill" id="quiz-progress"></div></div>
+    <div class="hud">
+      <span id="quiz-round">Ronda 1 / 10</span>
+      <span id="quiz-score">Encerts: 0</span>
+    </div>
+    <div class="question-big" id="quiz-question">3 × 4 = ?</div>
+    <div class="choices-grid" id="quiz-choices"></div>
+    <div class="feedback" id="quiz-feedback"></div>
+    <div class="buttons" style="margin-top:10px;">
+      <button class="btn-check" id="quiz-next-btn" onclick="nextQuizRound()" style="display:none;">Següent ➡️</button>
+    </div>
+  </div>
+
+  <div class="game-box" id="quiz-end-area" style="display:none;"></div>
+</div>
+
+<!-- ================= JOC 2: ESCRIU EL RESULTAT ================= -->
+<div class="view" id="type">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1>⌨️ Escriu el resultat</h1>
+
+  <div class="table-filter" id="type-filter"></div>
+  <p class="subtitle" style="margin-top:-12px; font-size:0.98em;">Pots marcar una o diverses taules a la vegada!</p>
+
+  <div class="game-box" id="type-play-area">
+    <div class="progress-wrap"><div class="progress-fill" id="type-progress"></div></div>
+    <div class="hud">
+      <span id="type-round">Ronda 1 / 10</span>
+      <span id="type-score">Encerts: 0</span>
+    </div>
+    <div class="question-big" id="type-question">6 × 7 = ?</div>
+    <div>
+      <input type="text" inputmode="numeric" maxlength="3" class="answer-input" id="type-input" autocomplete="off" placeholder="?">
+    </div>
+    <div class="numpad" id="type-numpad"></div>
+    <div class="feedback" id="type-feedback"></div>
+    <div class="buttons" style="margin-top:10px;">
+      <button class="btn-check" id="type-next-btn" onclick="nextTypeRound()" style="display:none;">Següent ➡️</button>
+    </div>
+  </div>
+
+  <div class="game-box" id="type-end-area" style="display:none;"></div>
+</div>
+
+<!-- ================= JOC 3: ARROSSEGA I COMPLETA ================= -->
+<div class="view" id="drag">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1>🃏 Arrossega i completa</h1>
+  <p class="subtitle">Arrossega cada resultat taronja a la seva multiplicació!</p>
+
+  <div class="table-filter" id="drag-filter"></div>
+  <p class="subtitle" style="margin-top:-12px; font-size:0.98em;">Pots marcar una o diverses taules a la vegada!</p>
+
+  <div class="layout">
+    <div>
+      <div class="drag-board" id="drag-board"></div>
+    </div>
+    <div class="side">
+      <div class="bank-title">🃏 Resultats</div>
+      <div class="bank" id="drag-bank"></div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="check" onclick="checkDragGame()">✅ Comprovar</button>
+    <button class="reset" onclick="initDragGame()">🔄 Tornar a començar</button>
+  </div>
+  <div class="result" id="drag-result"></div>
+</div>
+
+<!-- ================= JOC 4: COMPLETA LA TAULA ================= -->
+<div class="view" id="tablefill">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1>📝 Completa la taula</h1>
+  <p class="subtitle">Tria la taula que vols practicar i escriu els resultats que falten!</p>
+
+  <div class="table-filter" id="tablefill-filter"></div>
+
+  <div class="study-card" style="margin-bottom: 18px; text-align:center;">
+    <label style="display:inline-flex; align-items:center; gap:10px; font-size:1.15em; font-weight:800; color:var(--primary); cursor:pointer; user-select:none;">
+      <input type="checkbox" id="tablefill-all-checkbox" checked onchange="initTableFill()" style="width:22px; height:22px; accent-color:var(--primary); cursor:pointer;">
+      Endevinar la taula sencera (si ho desmarques, només 3 posicions aleatòries)
+    </label>
+  </div>
+
+  <div class="study-card" id="tablefill-list"></div>
+
+  <div class="buttons">
+    <button class="check" onclick="checkTableFill()">✅ Comprovar</button>
+    <button class="reset" onclick="initTableFill()">🔄 Tornar a començar</button>
+  </div>
+  <div class="result" id="tablefill-result"></div>
+</div>
+
+<!-- ================= ESTADÍSTIQUES ================= -->
+<div class="view" id="stats">
+  <a class="back" onclick="goMenu()">⬅️ Tornar al menú</a>
+  <h1>📊 Les meves estadístiques</h1>
+  <p class="subtitle">Progrés guardat en aquest dispositiu</p>
+
+  <div class="stats-grid" id="stats-grid"></div>
+
+  <div class="buttons">
+    <button class="btn-secondary" onclick="resetStats()">🗑️ Esborrar estadístiques</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ==================== ESTAT I ESTADÍSTIQUES ====================
+const STORAGE_KEY = 'taules_berta_stats_v1';
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const tables = {};
+  for (let i = 1; i <= 10; i++) tables[i] = { ok: 0, total: 0 };
+  return { tables, blitzBest: 0 };
+}
+
+function saveStats() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+  } catch (e) {}
+}
+
+let stats = loadStats();
+
+function recordAnswer(a, isCorrect) {
+  if (!stats.tables[a]) stats.tables[a] = { ok: 0, total: 0 };
+  stats.tables[a].total++;
+  if (isCorrect) stats.tables[a].ok++;
+  saveStats();
+}
+
+// ==================== NAVEGACIÓ ====================
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  window.scrollTo(0, 0);
+}
+
+function goMenu() {
+  renderMenuTables();
+  showView('menu');
+}
+
+// ==================== CONFETI ====================
+function launchConfetti() {
+  const wrap = document.getElementById('confetti');
+  wrap.innerHTML = '';
+  const colors = ['#ff7f50', '#ffb84d', '#3cb043', '#1a6fb5', '#f06292', '#ffd54f'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetto';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (1.6 + Math.random() * 1.8) + 's';
+    c.style.animationDelay = (Math.random() * 0.4) + 's';
+    wrap.appendChild(c);
+  }
+  setTimeout(() => { wrap.innerHTML = ''; }, 3800);
+}
+
+// ==================== UTILITATS ====================
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildQuestionPool(tableFilter) {
+  const pool = [];
+  if (tableFilter === 'all') {
+    for (let a = 1; a <= 10; a++) {
+      for (let b = 1; b <= 10; b++) pool.push({ a, b, ans: a * b });
+    }
+  } else if (tableFilter instanceof Set) {
+    tableFilter.forEach(a => {
+      for (let b = 1; b <= 10; b++) pool.push({ a, b, ans: a * b });
+    });
+  } else {
+    const a = Number(tableFilter);
+    for (let b = 1; b <= 10; b++) pool.push({ a, b, ans: a * b });
+  }
+  return shuffle(pool);
+}
+
+function generateChoices(a, b, ans) {
+  const set = new Set([ans]);
+  const candidates = [
+    ans + a, ans - a,
+    ans + b, ans - b,
+    ans + 1, ans - 1,
+    ans + 2, ans - 2,
+    ans + 10, ans - 10
+  ].filter(v => v > 0 && v <= 100 && v !== ans);
+
+  for (const c of shuffle(candidates)) {
+    if (set.size >= 4) break;
+    set.add(c);
+  }
+  while (set.size < 4) {
+    const r = Math.floor(Math.random() * 100) + 1;
+    set.add(r);
+  }
+  return shuffle([...set]);
+}
+
+function renderFilterChips(containerId, selected, onSelect) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'chip' + (selected === 'all' ? ' active' : '');
+  allBtn.textContent = '🎲 Totes';
+  allBtn.onclick = () => onSelect('all');
+  el.appendChild(allBtn);
+
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('button');
+    const isActive = selected instanceof Set && selected.has(i);
+    btn.className = 'chip' + (isActive ? ' active' : '');
+    btn.textContent = `Taula ${i}`;
+    btn.onclick = () => {
+      let next;
+      if (selected === 'all') {
+        next = new Set([i]);
+      } else {
+        next = new Set(selected);
+        if (next.has(i)) {
+          if (next.size > 1) next.delete(i);
+        } else {
+          next.add(i);
+        }
+        if (next.size === 10) next = 'all';
+      }
+      onSelect(next);
+    };
+    el.appendChild(btn);
+  }
+}
+
+function renderSingleFilterChips(containerId, selectedNum, onSelect) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (Number(selectedNum) === i ? ' active' : '');
+    btn.textContent = `Taula ${i}`;
+    btn.onclick = () => onSelect(i);
+    el.appendChild(btn);
+  }
+}
+
+// ==================== MENÚ TAULES ====================
+function renderMenuTables() {
+  const grid = document.getElementById('tables-menu-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const st = stats.tables[i] || { ok: 0, total: 0 };
+    const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+    const mastered = st.total >= 10 && pct >= 85;
+    let stars = '';
+    if (st.total >= 5) {
+      if (pct >= 90) stars = '⭐⭐⭐';
+      else if (pct >= 70) stars = '⭐⭐';
+      else stars = '⭐';
+    }
+
+    const tile = document.createElement('div');
+    tile.className = 'table-tile' + (mastered ? ' mastered' : '');
+    tile.innerHTML = `
+      <div class="num">×${i}</div>
+      <div class="label">Taula del ${i}</div>
+      <div class="stars">${stars || 'Repassar'}</div>
+    `;
+    tile.onclick = () => openStudy(i);
+    grid.appendChild(tile);
+  }
+}
+
+// ==================== REPASSAR UNA TAULA ====================
+let currentStudyTable = 1;
+let allHidden = false;
+
+function openStudy(num) {
+  currentStudyTable = num;
+  allHidden = false;
+  document.getElementById('study-title').textContent = `📚 Taula del ${num}`;
+  document.getElementById('toggle-hide-btn').textContent = '🙈 Amagar totes';
+
+  const list = document.getElementById('study-list');
+  list.innerHTML = '';
+  for (let b = 1; b <= 10; b++) {
+    const row = document.createElement('div');
+    row.className = 'study-row';
+    row.innerHTML = `<span>${num} × ${b} =</span>`;
+    const ans = document.createElement('span');
+    ans.className = 'study-ans';
+    ans.textContent = num * b;
+    ans.onclick = () => ans.classList.toggle('hidden');
+    row.appendChild(ans);
+    list.appendChild(row);
+  }
+  showView('study');
+}
+
+function toggleHideAll() {
+  allHidden = !allHidden;
+  document.querySelectorAll('#study-list .study-ans').forEach(el => {
+    el.classList.toggle('hidden', allHidden);
+  });
+  document.getElementById('toggle-hide-btn').textContent = allHidden ? '👀 Mostrar totes' : '🙈 Amagar totes';
+}
+
+function practiceCurrentStudy(game) {
+  openGame(game, String(currentStudyTable));
+}
+
+// ==================== OBRIR JOCS ====================
+function openGame(game, table = 'all') {
+  const multiFilter = table === 'all' ? 'all' : new Set([Number(table)]);
+  if (game === 'quiz') {
+    quizState.filter = multiFilter;
+    startQuiz();
+    showView('quiz');
+  } else if (game === 'type') {
+    typeState.filter = multiFilter;
+    startTypeGame();
+    showView('type');
+  } else if (game === 'drag') {
+    dragState.filter = multiFilter;
+    initDragGame();
+    showView('drag');
+  } else if (game === 'tablefill') {
+    tableFillState.table = table === 'all' ? 1 : Number(table);
+    initTableFill();
+    showView('tablefill');
+  }
+}
+
+// ==================== JOC 1: TRIA LA RESPOSTA ====================
+const quizState = { filter: 'all', questions: [], idx: 0, score: 0, wrongs: [] };
+
+function startQuiz() {
+  renderFilterChips('quiz-filter', quizState.filter, key => {
+    quizState.filter = key;
+    startQuiz();
+  });
+  quizState.questions = buildQuestionPool(quizState.filter).slice(0, 10);
+  quizState.idx = 0;
+  quizState.score = 0;
+  quizState.wrongs = [];
+  document.getElementById('quiz-play-area').style.display = 'block';
+  document.getElementById('quiz-end-area').style.display = 'none';
+  renderQuizRound();
+}
+
+function renderQuizRound() {
+  const total = quizState.questions.length;
+  const q = quizState.questions[quizState.idx];
+  document.getElementById('quiz-progress').style.width = ((quizState.idx / total) * 100) + '%';
+  document.getElementById('quiz-round').textContent = `Ronda ${quizState.idx + 1} / ${total}`;
+  document.getElementById('quiz-score').textContent = `Encerts: ${quizState.score}`;
+  document.getElementById('quiz-question').textContent = `${q.a} × ${q.b} = ?`;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').className = 'feedback';
+  document.getElementById('quiz-next-btn').style.display = 'none';
+
+  const choicesWrap = document.getElementById('quiz-choices');
+  choicesWrap.innerHTML = '';
+  generateChoices(q.a, q.b, q.ans).forEach(val => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = val;
+    btn.onclick = () => selectQuizAnswer(btn, val, q);
+    choicesWrap.appendChild(btn);
+  });
+}
+
+function selectQuizAnswer(btn, val, q) {
+  const buttons = document.querySelectorAll('#quiz-choices .choice-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('quiz-feedback');
+  const isRight = val === q.ans;
+  recordAnswer(q.a, isRight);
+
+  if (isRight) {
+    btn.classList.add('correct');
+    quizState.score++;
+    fb.textContent = '🎉 Molt bé! Correcte!';
+    fb.className = 'feedback good';
+  } else {
+    btn.classList.add('wrong');
+    buttons.forEach(b => {
+      if (Number(b.textContent) === q.ans) b.classList.add('correct');
+    });
+    quizState.wrongs.push(`${q.a} × ${q.b} = ${q.ans} (has triat ${val})`);
+    fb.textContent = `💡 Era ${q.ans}! ${q.a} × ${q.b} = ${q.ans}`;
+    fb.className = 'feedback bad';
+  }
+  document.getElementById('quiz-score').textContent = `Encerts: ${quizState.score}`;
+  document.getElementById('quiz-next-btn').style.display = 'inline-block';
+}
+
+function nextQuizRound() {
+  quizState.idx++;
+  if (quizState.idx < quizState.questions.length) {
+    renderQuizRound();
+  } else {
+    showEndScreen('quiz-play-area', 'quiz-end-area', quizState.score, quizState.questions.length, quizState.wrongs, startQuiz);
+  }
+}
+
+// ==================== JOC 2: ESCRIU EL RESULTAT ====================
+const typeState = { filter: 'all', questions: [], idx: 0, score: 0, wrongs: [], answered: false };
+
+function buildNumpad() {
+  const pad = document.getElementById('type-numpad');
+  pad.innerHTML = '';
+  const keys = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
+  keys.forEach(k => {
+    const btn = document.createElement('button');
+    btn.className = 'num-key' + (k === 'OK' ? ' ok' : k === '⌫' ? ' del' : '');
+    btn.textContent = k;
+    btn.onclick = () => handleNumpad(k);
+    pad.appendChild(btn);
+  });
+}
+
+function handleNumpad(k) {
+  if (typeState.answered) return;
+  const input = document.getElementById('type-input');
+  if (k === '⌫') {
+    input.value = input.value.slice(0, -1);
+  } else if (k === 'OK') {
+    submitTypeAnswer();
+  } else if (input.value.length < 3) {
+    input.value += k;
+  }
+  input.focus();
+}
+
+function startTypeGame() {
+  renderFilterChips('type-filter', typeState.filter, key => {
+    typeState.filter = key;
+    startTypeGame();
+  });
+  buildNumpad();
+  typeState.questions = buildQuestionPool(typeState.filter).slice(0, 10);
+  typeState.idx = 0;
+  typeState.score = 0;
+  typeState.wrongs = [];
+  document.getElementById('type-play-area').style.display = 'block';
+  document.getElementById('type-end-area').style.display = 'none';
+  renderTypeRound();
+}
+
+function renderTypeRound() {
+  typeState.answered = false;
+  const total = typeState.questions.length;
+  const q = typeState.questions[typeState.idx];
+  document.getElementById('type-progress').style.width = ((typeState.idx / total) * 100) + '%';
+  document.getElementById('type-round').textContent = `Ronda ${typeState.idx + 1} / ${total}`;
+  document.getElementById('type-score').textContent = `Encerts: ${typeState.score}`;
+  document.getElementById('type-question').textContent = `${q.a} × ${q.b} = ?`;
+
+  const input = document.getElementById('type-input');
+  input.value = '';
+  input.className = 'answer-input';
+  input.disabled = false;
+  input.focus();
+
+  document.getElementById('type-feedback').textContent = '';
+  document.getElementById('type-feedback').className = 'feedback';
+  document.getElementById('type-next-btn').style.display = 'none';
+}
+
+function submitTypeAnswer() {
+  if (typeState.answered) return;
+  const input = document.getElementById('type-input');
+  const raw = input.value.trim();
+  if (!raw) return;
+
+  typeState.answered = true;
+  input.disabled = true;
+  const val = Number(raw);
+  const q = typeState.questions[typeState.idx];
+  const isRight = val === q.ans;
+  recordAnswer(q.a, isRight);
+
+  const fb = document.getElementById('type-feedback');
+  if (isRight) {
+    input.classList.add('correct');
+    typeState.score++;
+    fb.textContent = '🌟 Genial! Ben escrit!';
+    fb.className = 'feedback good';
+  } else {
+    input.classList.add('wrong');
+    typeState.wrongs.push(`${q.a} × ${q.b} = ${q.ans} (has escrit ${raw})`);
+    fb.textContent = `💡 La resposta era ${q.ans}!`;
+    fb.className = 'feedback bad';
+  }
+  document.getElementById('type-score').textContent = `Encerts: ${typeState.score}`;
+  document.getElementById('type-next-btn').style.display = 'inline-block';
+}
+
+function nextTypeRound() {
+  typeState.idx++;
+  if (typeState.idx < typeState.questions.length) {
+    renderTypeRound();
+  } else {
+    showEndScreen('type-play-area', 'type-end-area', typeState.score, typeState.questions.length, typeState.wrongs, startTypeGame);
+  }
+}
+
+document.getElementById('type-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (typeState.answered) nextTypeRound();
+    else submitTypeAnswer();
+  }
+});
+
+// ==================== JOC 3: ARROSSEGA I COMPLETA ====================
+const dragState = { filter: 'all', items: [] };
+let activeDrag = null;
+
+function initDragGame() {
+  renderFilterChips('drag-filter', dragState.filter, key => {
+    dragState.filter = key;
+    initDragGame();
+  });
+
+  const board = document.getElementById('drag-board');
+  const bank = document.getElementById('drag-bank');
+  const result = document.getElementById('drag-result');
+  board.innerHTML = '';
+  bank.innerHTML = '';
+  result.textContent = '';
+  result.className = 'result';
+
+  let items;
+  if (dragState.filter instanceof Set && dragState.filter.size === 1) {
+    const a = [...dragState.filter][0];
+    items = [];
+    for (let b = 1; b <= 10; b++) items.push({ a, b, ans: a * b });
+  } else {
+    items = buildQuestionPool(dragState.filter).slice(0, 10);
+  }
+  dragState.items = items;
+
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'drag-row';
+    row.innerHTML = `<span>${item.a} × ${item.b} =</span>`;
+    const blank = document.createElement('span');
+    blank.className = 'blank';
+    blank.dataset.ans = String(item.ans);
+    blank.dataset.a = String(item.a);
+    row.appendChild(blank);
+    board.appendChild(row);
+  });
+
+  shuffle(items.map(i => i.ans)).forEach(ans => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.textContent = ans;
+    card.addEventListener('pointerdown', startDragCard);
+    bank.appendChild(card);
+  });
+}
+
+function clearDragMarks() {
+  document.querySelectorAll('#drag .blank').forEach(b => b.classList.remove('correct', 'wrong'));
+  const r = document.getElementById('drag-result');
+  r.textContent = '';
+  r.className = 'result';
+}
+
+function dropTargetAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  const target = el.closest('#drag .blank') || el.closest('#drag-bank');
+  return target;
+}
+
+function startDragCard(e) {
+  e.preventDefault();
+  const card = e.currentTarget;
+  const rect = card.getBoundingClientRect();
+  activeDrag = {
+    card,
+    origin: card.parentElement,
+    offsetX: e.clientX - rect.left,
+    offsetY: e.clientY - rect.top,
+    target: null
+  };
+  card.style.width = rect.width + 'px';
+  card.classList.add('dragging');
+  document.body.appendChild(card);
+  moveDragCard(e.clientX, e.clientY);
+  clearDragMarks();
+
+  document.addEventListener('pointermove', onDragMove);
+  document.addEventListener('pointerup', onDragEnd);
+  document.addEventListener('pointercancel', onDragEnd);
+}
+
+function moveDragCard(x, y) {
+  activeDrag.card.style.left = (x - activeDrag.offsetX) + 'px';
+  activeDrag.card.style.top = (y - activeDrag.offsetY) + 'px';
+}
+
+function onDragMove(e) {
+  moveDragCard(e.clientX, e.clientY);
+  const target = dropTargetAt(e.clientX, e.clientY);
+  if (target !== activeDrag.target) {
+    if (activeDrag.target) activeDrag.target.classList.remove('hover');
+    if (target) target.classList.add('hover');
+    activeDrag.target = target;
+  }
+}
+
+function onDragEnd(e) {
+  document.removeEventListener('pointermove', onDragMove);
+  document.removeEventListener('pointerup', onDragEnd);
+  document.removeEventListener('pointercancel', onDragEnd);
+
+  const { card, origin } = activeDrag;
+  const target = dropTargetAt(e.clientX, e.clientY) || origin;
+  if (activeDrag.target) activeDrag.target.classList.remove('hover');
+
+  card.classList.remove('dragging');
+  card.style.left = card.style.top = card.style.width = '';
+
+  const bank = document.getElementById('drag-bank');
+  if (target.classList.contains('blank')) {
+    const existing = target.querySelector('.card');
+    if (existing) placeDragCard(existing, origin);
+    placeDragCard(card, target);
+  } else {
+    placeDragCard(card, bank);
+  }
+  activeDrag = null;
+}
+
+function placeDragCard(card, container) {
+  container.appendChild(card);
+  if (container.classList.contains('blank')) container.classList.add('filled');
+  document.querySelectorAll('#drag .blank').forEach(b => {
+    if (!b.querySelector('.card')) b.classList.remove('filled');
+  });
+}
+
+function checkDragGame() {
+  const blanks = document.querySelectorAll('#drag .blank');
+  let correct = 0, empty = 0;
+  blanks.forEach(b => {
+    b.classList.remove('correct', 'wrong');
+    const card = b.querySelector('.card');
+    if (!card) { empty++; return; }
+    const isRight = card.textContent === b.dataset.ans;
+    recordAnswer(Number(b.dataset.a), isRight);
+    if (isRight) {
+      b.classList.add('correct');
+      correct++;
+    } else {
+      b.classList.add('wrong');
+    }
+  });
+
+  const total = blanks.length;
+  const res = document.getElementById('drag-result');
+  if (correct === total) {
+    res.textContent = `🎉 Perfecte! Has encertat totes les ${total} multiplicacions! 🌟`;
+    res.className = 'result good';
+    launchConfetti();
+  } else {
+    let msg = `Has encertat ${correct} de ${total}.`;
+    if (empty > 0) msg += ` Encara queden ${empty} buits per omplir.`;
+    msg += ' Torna-ho a provar! 💪';
+    res.textContent = msg;
+    res.className = 'result bad';
+  }
+}
+
+// ==================== JOC 4: COMPLETA LA TAULA ====================
+const tableFillState = { table: 1 };
+
+function initTableFill() {
+  renderSingleFilterChips('tablefill-filter', tableFillState.table, num => {
+    tableFillState.table = num;
+    initTableFill();
+  });
+
+  const fillAll = document.getElementById('tablefill-all-checkbox').checked;
+  const blankPositions = new Set();
+  if (fillAll) {
+    for (let b = 1; b <= 10; b++) blankPositions.add(b);
+  } else {
+    const picks = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 3);
+    picks.forEach(p => blankPositions.add(p));
+  }
+
+  const list = document.getElementById('tablefill-list');
+  list.innerHTML = '';
+  const res = document.getElementById('tablefill-result');
+  res.textContent = '';
+  res.className = 'result';
+
+  const a = tableFillState.table;
+  for (let b = 1; b <= 10; b++) {
+    const row = document.createElement('div');
+    row.className = 'study-row';
+    row.innerHTML = `<span>${a} × ${b} =</span>`;
+
+    if (blankPositions.has(b)) {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.inputMode = 'numeric';
+      inp.maxLength = 3;
+      inp.placeholder = '?';
+      inp.autocomplete = 'off';
+      inp.className = 'tablefill-input';
+      inp.dataset.ans = String(a * b);
+      inp.addEventListener('input', () => {
+        inp.classList.remove('correct', 'wrong');
+        res.textContent = '';
+        res.className = 'result';
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const inputs = [...document.querySelectorAll('#tablefill-list .tablefill-input')];
+          const idx = inputs.indexOf(inp);
+          if (idx >= 0 && idx < inputs.length - 1) inputs[idx + 1].focus();
+          else checkTableFill();
+        }
+      });
+      row.appendChild(inp);
+    } else {
+      const fixed = document.createElement('span');
+      fixed.className = 'study-ans';
+      fixed.style.cursor = 'default';
+      fixed.textContent = a * b;
+      row.appendChild(fixed);
+    }
+    list.appendChild(row);
+  }
+
+  const firstInput = list.querySelector('.tablefill-input');
+  if (firstInput) firstInput.focus();
+}
+
+function checkTableFill() {
+  const inputs = [...document.querySelectorAll('#tablefill-list .tablefill-input')];
+  let correct = 0, empty = 0;
+
+  inputs.forEach(inp => {
+    inp.classList.remove('correct', 'wrong');
+    const raw = inp.value.trim();
+    if (!raw) { empty++; return; }
+    const isRight = Number(raw) === Number(inp.dataset.ans);
+    recordAnswer(tableFillState.table, isRight);
+    if (isRight) {
+      inp.classList.add('correct');
+      correct++;
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+
+  const total = inputs.length;
+  const res = document.getElementById('tablefill-result');
+  if (correct === total) {
+    res.textContent = `🎉 Perfecte! Has completat ${total === 10 ? 'tota la taula' : `les ${total} posicions`} del ${tableFillState.table}! 🌟`;
+    res.className = 'result good';
+    launchConfetti();
+  } else {
+    let msg = `Has encertat ${correct} de ${total}.`;
+    if (empty > 0) msg += ` Encara queden ${empty} buits per omplir.`;
+    msg += ' Torna-ho a provar! 💪';
+    res.textContent = msg;
+    res.className = 'result bad';
+  }
+}
+
+// ==================== PANTALLA FINAL COMUNA ====================
+function showEndScreen(playId, endId, score, total, wrongs, replayFn) {
+  document.getElementById(playId).style.display = 'none';
+  const end = document.getElementById(endId);
+  end.style.display = 'block';
+
+  let emoji = '💪';
+  let title = 'Bon intent! Continua practicant!';
+  if (score === total) {
+    emoji = '🏆🌟';
+    title = 'Perfecte! Ets una campiona!';
+    launchConfetti();
+  } else if (score >= Math.ceil(total * 0.7)) {
+    emoji = '🎉👏';
+    title = 'Molt bona feina!';
+    launchConfetti();
+  }
+
+  let wrongsHtml = '';
+  if (wrongs.length > 0) {
+    wrongsHtml = `
+      <div class="wrong-review">
+        <h4>📝 Per repassar:</h4>
+        <ul>${wrongs.map(w => `<li>${w}</li>`).join('')}</ul>
+      </div>
+    `;
+  }
+
+  end.innerHTML = `
+    <div style="font-size:3.2em;">${emoji}</div>
+    <h2 style="border:none; margin:6px 0; padding:0;">${title}</h2>
+    <div class="score-circle">
+      <span class="big">${score}</span>
+      <span class="small">de ${total}</span>
+    </div>
+    ${wrongsHtml}
+    <div class="buttons">
+      <button class="btn-check" id="${endId}-replay">🔄 Tornar a jugar</button>
+      <button class="btn-secondary" onclick="goMenu()">🏠 Menú</button>
+    </div>
+  `;
+  document.getElementById(`${endId}-replay`).onclick = replayFn;
+}
+
+// ==================== ESTADÍSTIQUES ====================
+function openStats() {
+  const grid = document.getElementById('stats-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const st = stats.tables[i] || { ok: 0, total: 0 };
+    const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+    card.innerHTML = `
+      <div class="t-title">Taula del ${i}</div>
+      <div class="t-val">${st.total > 0 ? `${st.ok} / ${st.total} (${pct}%)` : 'Sense dades encara'}</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+    `;
+    grid.appendChild(card);
+  }
+  showView('stats');
+}
+
+function resetStats() {
+  if (!confirm('Vols esborrar totes les estadístiques?')) return;
+  const tables = {};
+  for (let i = 1; i <= 10; i++) tables[i] = { ok: 0, total: 0 };
+  stats = { tables, blitzBest: 0 };
+  saveStats();
+  openStats();
+}
+
+// Inicialitzar
+renderMenuTables();
+</script>
+</body>
+</html>
